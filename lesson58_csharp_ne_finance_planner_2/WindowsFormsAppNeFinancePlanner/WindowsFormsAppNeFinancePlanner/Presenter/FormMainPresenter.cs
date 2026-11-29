@@ -24,15 +24,40 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
             _db = db;
         }
 
-        public void RefreshIncomesDataGrid()
+        #region Income
+
+
+        public void SetDefaultIncomeFilters()
         {
-            // Полностью перестраиваем таблицу, чтобы повторное обновление не дублировало строки.
+            DateTime startDateTime = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1, 0, 0, 0);
+            DateTime endDateTime = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.DaysInMonth(DateTime.Now.Year, DateTime.Now.Month), 23, 59, 59);
+
+            _formMain.dateTimePickerIncomesStartDate.Value = startDateTime;
+            _formMain.dateTimePickerIncomesFinishDate.Value = endDateTime;
+
+            FillComboBoxIncomeCategories();
+            _formMain.comboBoxIncomesCategories.SelectedIndex = 0;
+
+            _formMain.textBoxIncomesMoneyFrom.Text = "0";
+            _formMain.textBoxIncomesMoneyTo.Text = "1000000";
+        }
+
+        public void RefreshIncomesDataGridByFilters()
+        {
             _formMain.dataGridViewIncomes.Rows.Clear();
 
-            // Для каждого дохода создаём строку в порядке столбцов, заданном в дизайнере.
-            foreach(Income income in _db.GetRepositoryIncomes().GetAllIncomes())
+            DateTime startDateTime = _formMain.dateTimePickerIncomesStartDate.Value;
+            DateTime finishDateTime = _formMain.dateTimePickerIncomesFinishDate.Value;
+            int categoryId = ((IncomeCategory)_formMain.comboBoxIncomesCategories.SelectedItem).Id;
+
+            int moneyFrom = int.Parse(_formMain.textBoxIncomesMoneyFrom.Text);
+
+            int moneyTo = int.Parse(_formMain.textBoxIncomesMoneyTo.Text);
+
+            List<Income> filteredIncomes = _db.GetRepositoryIncomes().GetIncomesByFilters(startDateTime, finishDateTime, categoryId, moneyFrom, moneyTo);
+
+            foreach (Income income in _db.GetRepositoryIncomes().GetAllIncomes())
             {
-                // В таблице показываем название категории, поэтому у дохода должна быть категория.
                 _formMain.dataGridViewIncomes.Rows.Add(income.Id,income.OccurredAt, income.Category.Name, income.Comment, income.Money);
             }
         }
@@ -43,6 +68,29 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
             FormAddIncomePresenter formAddIncomePresenter = new FormAddIncomePresenter(formAddIncome, _db);
 
             return formAddIncome.ShowDialog();
+        }
+
+        public void FillComboBoxIncomeCategories()
+        {
+            _formMain.comboBoxIncomesCategories.Items.Clear();
+
+            _formMain.comboBoxIncomesCategories.Items.Add(new IncomeCategory { Id = 0, Name = "Все" });
+
+            foreach (IncomeCategory category in _db.GetRepositoryIncomesCategories().GetAllCategories())
+            {
+                _formMain.comboBoxIncomesCategories.Items.Add(category);
+
+            }
+
+            _formMain.comboBoxIncomesCategories.DisplayMember = "Name";
+            _formMain.comboBoxIncomesCategories.SelectedIndex = 0;
+        }
+
+        #endregion
+
+        public void SaveDataBeforeClose()
+        {
+            _db.SaveData();
         }
 
     }

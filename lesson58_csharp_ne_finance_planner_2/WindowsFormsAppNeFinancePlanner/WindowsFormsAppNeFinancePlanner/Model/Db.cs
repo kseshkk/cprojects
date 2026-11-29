@@ -34,8 +34,30 @@ namespace WindowsFormsAppNeFinancePlanner.Model
             _repositoryIncomes = new RepositoryIncomes();
             _repositoryIncomesCategories = new RepositoryIncomesCategories();
 
-            // Демонстрационные записи создаются один раз, вместе с экземпляром хранилища.
-            FillMockData();
+            
+            LoadData();
+
+            _repositoryIncomes.AddIncome(new Income
+            {
+                Money = 1000,
+                OccurredAt = new DateTime(2026, 11, 29, 12, 0, 0),
+                Category = _repositoryIncomesCategories.GetById(1),
+                Comment = "Зарплата за ноябрь"
+            });
+            _repositoryIncomes.AddIncome(new Income
+            {
+                Money = 3000,
+                OccurredAt = new DateTime(2026, 11, 28, 12, 0, 0),
+                Category = _repositoryIncomesCategories.GetById(2),
+                Comment = "Мама подарила деньги на день рождения"
+            });
+            _repositoryIncomes.AddIncome(new Income
+            {
+                Money = 4000,
+                OccurredAt = new DateTime(2026, 11, 28, 12, 0, 0),
+                Category = _repositoryIncomesCategories.GetById(3),
+                Comment = "Клиент заплатил за услуги"
+            });
         }
 
         // Возвращаем существующий репозиторий, чтобы все обращения работали с одними доходами.
@@ -50,30 +72,33 @@ namespace WindowsFormsAppNeFinancePlanner.Model
             return _repositoryIncomesCategories;
         }
 
-        private void FillMockData()
+
+
+
+
+
+        private void LoadData()
         {
-            // Сначала создаём категории: репозиторий назначит им идентификаторы 1 и 2.
-            _repositoryIncomesCategories.AddCategory(new IncomeCategory { Name = "Зарплата" });
-            _repositoryIncomesCategories.AddCategory(new IncomeCategory { Name = "Фриланс" });
-
-            // Доход хранит ссылку на категорию из справочника, а не отдельную копию её названия.
-            _repositoryIncomes.AddIncome(new Income
+            List<IncomeCategory> mockCategories = new List<IncomeCategory>
             {
-                OccurredAt = DateTime.Now,
-                Category = _repositoryIncomesCategories.GetById(1),
-                Comment = "Зарплата за июнь",
-                Money = 100000
-            });
+                new IncomeCategory { Id = 1, Name = "Зарплата" },
+                new IncomeCategory { Id = 2, Name = "Подарки" },
+                new IncomeCategory { Id = 3, Name = "Фриланс" }
+            };
 
-            _repositoryIncomes.AddIncome(new Income
-            {
-                OccurredAt = DateTime.Now,
-                Category = _repositoryIncomesCategories.GetById(2),
-                Comment = "Фриланс за июнь",
-                Money = 50000
-            });
+            _repositoryIncomesCategories.LoadData("incomes_categories.txt", mockCategories);
+
+            _repositoryIncomes.LoadData("incomes.txt", _repositoryIncomesCategories);
+        }
+
+        public void SaveData()
+        {
+            _repositoryIncomesCategories.SaveData("incomes_categories.txt");
+
+            _repositoryIncomes.SaveData("incomes.txt");
 
         }
+
 
 
     }

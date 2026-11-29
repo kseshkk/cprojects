@@ -21,19 +21,42 @@ namespace WindowsFormsAppNeFinancePlanner
 
         private void FormMain_Load(object sender, EventArgs e)
         {
-            // Связываем загруженную форму с общим хранилищем данных через презентер.
             _presenter = new FormMainPresenter(this, Db.GetInstance());
-            // При первом открытии показываем доходы, уже добавленные в хранилище.
-            _presenter.RefreshIncomesDataGrid();
+
+            _presenter.SetDefaultIncomeFilters();
+
+            _presenter.RefreshIncomesDataGridByFilters();
         }
 
+        // Открываем окно добавления и обновляем таблицу, если окно вернуло OK.
         private void buttonIncomesAddNewIncome_Click(object sender, EventArgs e)
         {
             if (_presenter.ShowDialogFormAddIncome() == DialogResult.OK)
             {
-                // Если в диалоге добавления дохода нажали "ОК", обновляем таблицу доходов.
-                _presenter.RefreshIncomesDataGrid();
+                _presenter.RefreshIncomesDataGridByFilters();
             }
+        }
+
+        // При закрытии главной формы сохраняем данные через презентер.
+        private void FormMain_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            _presenter.SaveDataBeforeClose();
+        }
+
+        private void dataGridViewIncomes_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void buttonIncomesShowResult_Click(object sender, EventArgs e)
+        {
+            _presenter.RefreshIncomesDataGridByFilters();
+        }
+
+        private void buttonIncomesResetFilters_Click(object sender, EventArgs e)
+        {
+            _presenter.SetDefaultIncomeFilters();
+            _presenter.RefreshIncomesDataGridByFilters();
         }
     }
 }

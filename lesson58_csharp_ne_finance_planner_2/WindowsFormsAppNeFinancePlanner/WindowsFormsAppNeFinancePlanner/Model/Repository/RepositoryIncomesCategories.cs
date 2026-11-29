@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -55,5 +56,59 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
             _incomesCategories.Remove(category);
         }
 
+        public void SaveData(string fileName)
+        {
+            StreamWriter writer = new StreamWriter(fileName);
+
+            writer.WriteLine(_incomesCategories.Count);
+            writer.WriteLine(_currentId);
+
+            foreach (IncomeCategory category in _incomesCategories)
+            {
+                writer.WriteLine(category.Id);
+                writer.WriteLine(category.Name);
+            }
+
+            writer.Close();
+        }
+
+
+
+        public void LoadData(string fileName, List<IncomeCategory> mockCategories)
+        {
+
+            if (File.Exists(fileName)==false)
+            {
+                foreach (IncomeCategory category in mockCategories)
+                {
+                    AddCategory(category);
+                }
+
+                return;
+            }
+
+            StreamReader reader = new StreamReader(fileName);
+
+            int count_elems = int.Parse(reader.ReadLine());
+            _currentId = int.Parse(reader.ReadLine());
+
+            _incomesCategories.Clear();
+
+            for (int i = 0; i < count_elems; i++)
+            {
+                int id = int.Parse(reader.ReadLine());
+                string name = reader.ReadLine();
+
+                
+                _incomesCategories.Add(new IncomeCategory { Id = id, Name = name });
+            }
+
+            reader.Close();
+        }
     }
+
+            
+        
+    
 }
+

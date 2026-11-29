@@ -28,9 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             this.tabControl = new System.Windows.Forms.TabControl();
             this.tabPageIncome = new System.Windows.Forms.TabPage();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
@@ -56,6 +56,7 @@
             this.label2 = new System.Windows.Forms.Label();
             this.tabPageOutcome = new System.Windows.Forms.TabPage();
             this.tabPageBalance = new System.Windows.Forms.TabPage();
+            this.buttonIncomesResetFilters = new System.Windows.Forms.Button();
             this.tabControl.SuspendLayout();
             this.tabPageIncome.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
@@ -72,7 +73,7 @@
             this.tabControl.Controls.Add(this.tabPageBalance);
             this.tabControl.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.tabControl.Location = new System.Drawing.Point(0, 0);
-            this.tabControl.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tabControl.Margin = new System.Windows.Forms.Padding(2);
             this.tabControl.Name = "tabControl";
             this.tabControl.SelectedIndex = 0;
             this.tabControl.Size = new System.Drawing.Size(1002, 518);
@@ -84,9 +85,9 @@
             this.tabPageIncome.Controls.Add(this.splitContainer1);
             this.tabPageIncome.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.tabPageIncome.Location = new System.Drawing.Point(4, 30);
-            this.tabPageIncome.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tabPageIncome.Margin = new System.Windows.Forms.Padding(2);
             this.tabPageIncome.Name = "tabPageIncome";
-            this.tabPageIncome.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tabPageIncome.Padding = new System.Windows.Forms.Padding(2);
             this.tabPageIncome.Size = new System.Drawing.Size(994, 484);
             this.tabPageIncome.TabIndex = 0;
             this.tabPageIncome.Text = "Доходы";
@@ -98,7 +99,7 @@
             this.splitContainer1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.splitContainer1.FixedPanel = System.Windows.Forms.FixedPanel.Panel2;
             this.splitContainer1.Location = new System.Drawing.Point(2, 2);
-            this.splitContainer1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.splitContainer1.Margin = new System.Windows.Forms.Padding(2);
             this.splitContainer1.Name = "splitContainer1";
             // 
             // splitContainer1.Panel1
@@ -111,6 +112,7 @@
             // splitContainer1.Panel2
             // 
             this.splitContainer1.Panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(42)))), ((int)(((byte)(42)))), ((int)(((byte)(42)))));
+            this.splitContainer1.Panel2.Controls.Add(this.buttonIncomesResetFilters);
             this.splitContainer1.Panel2.Controls.Add(this.buttonIncomesShowResult);
             this.splitContainer1.Panel2.Controls.Add(this.textBoxIncomesMoneyTo);
             this.splitContainer1.Panel2.Controls.Add(this.label7);
@@ -124,7 +126,7 @@
             this.splitContainer1.Panel2.Controls.Add(this.label3);
             this.splitContainer1.Panel2.Controls.Add(this.label2);
             this.splitContainer1.Size = new System.Drawing.Size(990, 480);
-            this.splitContainer1.SplitterDistance = 517;
+            this.splitContainer1.SplitterDistance = 521;
             this.splitContainer1.SplitterWidth = 2;
             this.splitContainer1.TabIndex = 0;
             // 
@@ -139,7 +141,7 @@
             this.buttonIncomesAddNewIncome.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.buttonIncomesAddNewIncome.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.buttonIncomesAddNewIncome.Location = new System.Drawing.Point(478, 335);
-            this.buttonIncomesAddNewIncome.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.buttonIncomesAddNewIncome.Margin = new System.Windows.Forms.Padding(2);
             this.buttonIncomesAddNewIncome.Name = "buttonIncomesAddNewIncome";
             this.buttonIncomesAddNewIncome.Size = new System.Drawing.Size(206, 38);
             this.buttonIncomesAddNewIncome.TabIndex = 2;
@@ -152,11 +154,11 @@
             this.dataGridViewIncomes.AllowUserToAddRows = false;
             this.dataGridViewIncomes.AllowUserToDeleteRows = false;
             this.dataGridViewIncomes.AllowUserToResizeRows = false;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(44)))), ((int)(((byte)(44)))), ((int)(((byte)(46)))));
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(58)))), ((int)(((byte)(58)))), ((int)(((byte)(58)))));
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.dataGridViewIncomes.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(44)))), ((int)(((byte)(44)))), ((int)(((byte)(46)))));
+            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(58)))), ((int)(((byte)(58)))), ((int)(((byte)(58)))));
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.dataGridViewIncomes.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
             this.dataGridViewIncomes.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
@@ -164,14 +166,14 @@
             this.dataGridViewIncomes.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(37)))), ((int)(((byte)(38)))));
             this.dataGridViewIncomes.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dataGridViewIncomes.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(47)))), ((int)(((byte)(47)))), ((int)(((byte)(47)))));
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(140)))), ((int)(((byte)(40)))));
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(47)))), ((int)(((byte)(47)))), ((int)(((byte)(47)))));
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(140)))), ((int)(((byte)(40)))));
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridViewIncomes.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(47)))), ((int)(((byte)(47)))), ((int)(((byte)(47)))));
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(140)))), ((int)(((byte)(40)))));
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(47)))), ((int)(((byte)(47)))), ((int)(((byte)(47)))));
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(140)))), ((int)(((byte)(40)))));
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridViewIncomes.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             this.dataGridViewIncomes.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridViewIncomes.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.Column1,
@@ -179,25 +181,26 @@
             this.Column3,
             this.Column4,
             this.Column5});
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(37)))), ((int)(((byte)(38)))));
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(58)))), ((int)(((byte)(58)))), ((int)(((byte)(58)))));
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dataGridViewIncomes.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(37)))), ((int)(((byte)(38)))));
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(58)))), ((int)(((byte)(58)))), ((int)(((byte)(58)))));
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataGridViewIncomes.DefaultCellStyle = dataGridViewCellStyle6;
             this.dataGridViewIncomes.EnableHeadersVisualStyles = false;
             this.dataGridViewIncomes.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(58)))), ((int)(((byte)(58)))), ((int)(((byte)(58)))));
             this.dataGridViewIncomes.Location = new System.Drawing.Point(14, 38);
-            this.dataGridViewIncomes.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dataGridViewIncomes.Margin = new System.Windows.Forms.Padding(2);
             this.dataGridViewIncomes.Name = "dataGridViewIncomes";
             this.dataGridViewIncomes.ReadOnly = true;
             this.dataGridViewIncomes.RowHeadersVisible = false;
             this.dataGridViewIncomes.RowHeadersWidth = 82;
             this.dataGridViewIncomes.RowTemplate.Height = 32;
-            this.dataGridViewIncomes.Size = new System.Drawing.Size(501, 271);
+            this.dataGridViewIncomes.Size = new System.Drawing.Size(505, 271);
             this.dataGridViewIncomes.TabIndex = 1;
+            this.dataGridViewIncomes.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridViewIncomes_CellContentClick);
             // 
             // Column1
             // 
@@ -257,12 +260,13 @@
             this.buttonIncomesShowResult.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.buttonIncomesShowResult.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.buttonIncomesShowResult.Location = new System.Drawing.Point(8, 335);
-            this.buttonIncomesShowResult.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.buttonIncomesShowResult.Margin = new System.Windows.Forms.Padding(2);
             this.buttonIncomesShowResult.Name = "buttonIncomesShowResult";
             this.buttonIncomesShowResult.Size = new System.Drawing.Size(206, 38);
             this.buttonIncomesShowResult.TabIndex = 3;
             this.buttonIncomesShowResult.Text = "Показать";
             this.buttonIncomesShowResult.UseVisualStyleBackColor = false;
+            this.buttonIncomesShowResult.Click += new System.EventHandler(this.buttonIncomesShowResult_Click);
             // 
             // textBoxIncomesMoneyTo
             // 
@@ -270,7 +274,7 @@
             this.textBoxIncomesMoneyTo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.textBoxIncomesMoneyTo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.textBoxIncomesMoneyTo.Location = new System.Drawing.Point(8, 294);
-            this.textBoxIncomesMoneyTo.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.textBoxIncomesMoneyTo.Margin = new System.Windows.Forms.Padding(2);
             this.textBoxIncomesMoneyTo.Name = "textBoxIncomesMoneyTo";
             this.textBoxIncomesMoneyTo.Size = new System.Drawing.Size(203, 29);
             this.textBoxIncomesMoneyTo.TabIndex = 11;
@@ -294,7 +298,7 @@
             this.textBoxIncomesMoneyFrom.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.textBoxIncomesMoneyFrom.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.textBoxIncomesMoneyFrom.Location = new System.Drawing.Point(5, 237);
-            this.textBoxIncomesMoneyFrom.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.textBoxIncomesMoneyFrom.Margin = new System.Windows.Forms.Padding(2);
             this.textBoxIncomesMoneyFrom.Name = "textBoxIncomesMoneyFrom";
             this.textBoxIncomesMoneyFrom.Size = new System.Drawing.Size(203, 29);
             this.textBoxIncomesMoneyFrom.TabIndex = 9;
@@ -325,7 +329,7 @@
             "2",
             "3"});
             this.comboBoxIncomesCategories.Location = new System.Drawing.Point(5, 176);
-            this.comboBoxIncomesCategories.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.comboBoxIncomesCategories.Margin = new System.Windows.Forms.Padding(2);
             this.comboBoxIncomesCategories.Name = "comboBoxIncomesCategories";
             this.comboBoxIncomesCategories.Size = new System.Drawing.Size(204, 29);
             this.comboBoxIncomesCategories.TabIndex = 7;
@@ -346,9 +350,11 @@
             // dateTimePickerIncomesFinishDate
             // 
             this.dateTimePickerIncomesFinishDate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(31)))), ((int)(((byte)(31)))));
+            this.dateTimePickerIncomesFinishDate.CustomFormat = "dd.MM.yyyy HH:mm:ss";
             this.dateTimePickerIncomesFinishDate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.dateTimePickerIncomesFinishDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dateTimePickerIncomesFinishDate.Location = new System.Drawing.Point(5, 113);
-            this.dateTimePickerIncomesFinishDate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dateTimePickerIncomesFinishDate.Margin = new System.Windows.Forms.Padding(2);
             this.dateTimePickerIncomesFinishDate.Name = "dateTimePickerIncomesFinishDate";
             this.dateTimePickerIncomesFinishDate.Size = new System.Drawing.Size(204, 29);
             this.dateTimePickerIncomesFinishDate.TabIndex = 5;
@@ -369,9 +375,11 @@
             // dateTimePickerIncomesStartDate
             // 
             this.dateTimePickerIncomesStartDate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(31)))), ((int)(((byte)(31)))));
+            this.dateTimePickerIncomesStartDate.CustomFormat = "dd.MM.yyyy HH:mm:ss";
             this.dateTimePickerIncomesStartDate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.dateTimePickerIncomesStartDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dateTimePickerIncomesStartDate.Location = new System.Drawing.Point(5, 59);
-            this.dateTimePickerIncomesStartDate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dateTimePickerIncomesStartDate.Margin = new System.Windows.Forms.Padding(2);
             this.dateTimePickerIncomesStartDate.Name = "dateTimePickerIncomesStartDate";
             this.dateTimePickerIncomesStartDate.Size = new System.Drawing.Size(204, 29);
             this.dateTimePickerIncomesStartDate.TabIndex = 3;
@@ -406,9 +414,9 @@
             this.tabPageOutcome.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
             this.tabPageOutcome.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.tabPageOutcome.Location = new System.Drawing.Point(4, 30);
-            this.tabPageOutcome.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tabPageOutcome.Margin = new System.Windows.Forms.Padding(2);
             this.tabPageOutcome.Name = "tabPageOutcome";
-            this.tabPageOutcome.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tabPageOutcome.Padding = new System.Windows.Forms.Padding(2);
             this.tabPageOutcome.Size = new System.Drawing.Size(994, 484);
             this.tabPageOutcome.TabIndex = 1;
             this.tabPageOutcome.Text = "Расходы";
@@ -419,13 +427,32 @@
             this.tabPageBalance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
             this.tabPageBalance.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.tabPageBalance.Location = new System.Drawing.Point(4, 30);
-            this.tabPageBalance.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tabPageBalance.Margin = new System.Windows.Forms.Padding(2);
             this.tabPageBalance.Name = "tabPageBalance";
-            this.tabPageBalance.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tabPageBalance.Padding = new System.Windows.Forms.Padding(2);
             this.tabPageBalance.Size = new System.Drawing.Size(994, 484);
             this.tabPageBalance.TabIndex = 2;
             this.tabPageBalance.Text = "Баланс";
             this.tabPageBalance.UseVisualStyleBackColor = true;
+            // 
+            // buttonIncomesResetFilters
+            // 
+            this.buttonIncomesResetFilters.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.buttonIncomesResetFilters.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(140)))), ((int)(((byte)(40)))));
+            this.buttonIncomesResetFilters.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.buttonIncomesResetFilters.FlatAppearance.BorderSize = 0;
+            this.buttonIncomesResetFilters.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(116)))), ((int)(((byte)(18)))));
+            this.buttonIncomesResetFilters.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(161)))), ((int)(((byte)(58)))));
+            this.buttonIncomesResetFilters.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.buttonIncomesResetFilters.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.buttonIncomesResetFilters.Location = new System.Drawing.Point(9, 396);
+            this.buttonIncomesResetFilters.Margin = new System.Windows.Forms.Padding(2);
+            this.buttonIncomesResetFilters.Name = "buttonIncomesResetFilters";
+            this.buttonIncomesResetFilters.Size = new System.Drawing.Size(206, 38);
+            this.buttonIncomesResetFilters.TabIndex = 12;
+            this.buttonIncomesResetFilters.Text = "Сбросить фильтры";
+            this.buttonIncomesResetFilters.UseVisualStyleBackColor = false;
+            this.buttonIncomesResetFilters.Click += new System.EventHandler(this.buttonIncomesResetFilters_Click);
             // 
             // FormMain
             // 
@@ -437,7 +464,7 @@
             this.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "FormMain";
@@ -483,5 +510,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column4;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column5;
+        private System.Windows.Forms.Button buttonIncomesResetFilters;
     }
 }

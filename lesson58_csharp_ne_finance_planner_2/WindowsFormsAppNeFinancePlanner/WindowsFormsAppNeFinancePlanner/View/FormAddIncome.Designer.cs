@@ -79,6 +79,8 @@
             // 
             // dateTimePickerOccuredAt
             // 
+            this.dateTimePickerOccuredAt.CustomFormat = "dd.MM.yyyy HH:mm:ss";
+            this.dateTimePickerOccuredAt.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dateTimePickerOccuredAt.Location = new System.Drawing.Point(25, 57);
             this.dateTimePickerOccuredAt.Name = "dateTimePickerOccuredAt";
             this.dateTimePickerOccuredAt.Size = new System.Drawing.Size(331, 22);
@@ -125,6 +127,7 @@
             this.buttonAddIncome.TabIndex = 9;
             this.buttonAddIncome.Text = "добавить доход";
             this.buttonAddIncome.UseVisualStyleBackColor = true;
+            this.buttonAddIncome.Click += new System.EventHandler(this.buttonAddIncome_Click);
             // 
             // buttonCancel
             // 
@@ -134,6 +137,7 @@
             this.buttonCancel.TabIndex = 10;
             this.buttonCancel.Text = "отмена";
             this.buttonCancel.UseVisualStyleBackColor = true;
+            this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
             // 
             // FormAddIncome
             // 
@@ -153,6 +157,7 @@
             this.Controls.Add(this.label1);
             this.Name = "FormAddIncome";
             this.Text = "FormAddIncome";
+            this.Load += new System.EventHandler(this.FormAddIncome_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
