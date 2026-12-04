@@ -7,57 +7,46 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using WindowsFormsAppMyMusicCollection.View;
+using WindowsFormsAppMyMusicCollection.Model;
+using WindowsFormsAppMyMusicCollection.Presenter;
 
 namespace WindowsFormsAppMyMusicCollection
 {
     public partial class FormMain : Form
     {
+        private FormMainPresenter _presenter;
+
         public FormMain()
         {
             InitializeComponent();
-
-            LoadTestSongs();
         }
 
-
-        private void LoadTestSongs()
+        private void FormMain_Load(object sender, EventArgs e)
         {
-            dataGridViewCollection.Rows.Clear();
-
-            dataGridViewCollection.Rows.Add(
-                1,
-                "Queen",
-                "Bohemian Rhapsody",
-                "A Night at the Opera",
-                "Rock",
-                "Любимая композиция"
+            _presenter = new FormMainPresenter(
+                this,
+                Db.GetInstance()
             );
 
-            dataGridViewCollection.Rows.Add(
-                2,
-                "The Weeknd",
-                "Blinding Lights",
-                "After Hours",
-                "Synth-pop",
-                "Отличный ритм"
-            );
-
-            dataGridViewCollection.Rows.Add(
-                3,
-                "Arctic Monkeys",
-                "Do I Wanna Know?",
-                "AM",
-                "Indie Rock",
-                "Послушать ещё раз"
-            );
+            _presenter.RefreshSongsDataGrid();
         }
 
         private void buttonAddNewSong_Click(object sender, EventArgs e)
         {
-            FormAddSong form = new FormAddSong();
+            if (_presenter.ShowDialogFormAddSong() == DialogResult.OK)
+            {
+                _presenter.RefreshSongsDataGrid();
+            }
+        }
 
-            form.ShowDialog();
+        private void FormMain_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            _presenter.SaveDataBeforeClose();
+        }
+
+        private void buttonEditSong_Click(object sender, EventArgs e)
+        {
+            _presenter.ShowDialogFormEditSong();
         }
     }
 }

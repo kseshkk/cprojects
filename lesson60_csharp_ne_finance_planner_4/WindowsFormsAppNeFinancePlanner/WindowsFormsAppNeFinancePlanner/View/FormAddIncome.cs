@@ -14,6 +14,7 @@ namespace WindowsFormsAppNeFinancePlanner.View
     public partial class FormAddIncome : Form
     {
         private FormAddIncomePresenter _presenter;
+
         public FormAddIncome()
         {
             InitializeComponent();
@@ -21,15 +22,16 @@ namespace WindowsFormsAppNeFinancePlanner.View
 
         private void FormAddIncome_Load(object sender, EventArgs e)
         {
+            // При открытии берём категории из общего хранилища и заполняем выпадающий список.
             _presenter = new FormAddIncomePresenter(this, Model.Db.GetInstance());
-            _presenter.FillComboBoxIncomeCategory();
-
+            _presenter.FillComboBoxCategories();
         }
 
         private void buttonAddIncome_Click(object sender, EventArgs e)
         {
             _presenter.AddIncome();
 
+            // Возвращаем OK, чтобы главная форма обновила таблицу после закрытия диалога.
             DialogResult = DialogResult.OK;
 
             Close();
@@ -38,6 +40,16 @@ namespace WindowsFormsAppNeFinancePlanner.View
         private void buttonCancel_Click(object sender, EventArgs e)
         {
             Close();
+        }
+
+        private void buttonEditCategories_Click(object sender, EventArgs e)
+        {
+            if (_presenter.ShowDialogFormEditIncomeCategories() == DialogResult.OK)
+            {
+                _presenter.FillComboBoxCategories();
+
+                DialogResult = DialogResult.OK;
+            }
         }
     }
 }

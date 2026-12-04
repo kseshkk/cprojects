@@ -78,6 +78,9 @@
     <EmbeddedResource Include="View\FormAddSong.resx">
       <DependentUpon>FormAddSong.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="View\FormEditSong.resx">
+      <DependentUpon>FormEditSong.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="View\FormMain.resx">
       <DependentUpon>FormMain.cs</DependentUpon>
     </EmbeddedResource>

@@ -16,5 +16,10 @@ namespace WindowsFormsAppMyMusicCollection.View
         {
             InitializeComponent();
         }
+
+        private void buttonExitEditedSong_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
     }
 }

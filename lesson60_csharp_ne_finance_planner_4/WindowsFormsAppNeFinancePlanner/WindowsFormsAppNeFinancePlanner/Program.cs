@@ -16,6 +16,7 @@ namespace WindowsFormsAppNeFinancePlanner
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            // Запускаем цикл обработки событий WinForms и открываем главную форму.
             Application.Run(new FormMain());
         }
     }

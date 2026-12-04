@@ -38,8 +38,8 @@
             this.label1 = new System.Windows.Forms.Label();
             this.tabControlMain = new System.Windows.Forms.TabControl();
             this.tabPageCollection = new System.Windows.Forms.TabPage();
-            this.label2 = new System.Windows.Forms.Label();
-            this.tabPageSearch = new System.Windows.Forms.TabPage();
+            this.buttonAddNewSong = new System.Windows.Forms.Button();
+            this.label3 = new System.Windows.Forms.Label();
             this.dataGridViewCollection = new System.Windows.Forms.DataGridView();
             this.Id = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Artist = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -47,14 +47,11 @@
             this.Album = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Genre = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Note = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.buttonAddNewSong = new System.Windows.Forms.Button();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.label7 = new System.Windows.Forms.Label();
-            this.comboBoxSearchBy = new System.Windows.Forms.ComboBox();
+            this.label2 = new System.Windows.Forms.Label();
+            this.tabPageSearch = new System.Windows.Forms.TabPage();
+            this.label8 = new System.Windows.Forms.Label();
+            this.buttonSearchInternet = new System.Windows.Forms.Button();
+            this.buttonEditSong = new System.Windows.Forms.Button();
             this.dataGridViewSearch = new System.Windows.Forms.DataGridView();
             this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -62,13 +59,16 @@
             this.dataGridViewTextBoxColumn4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.buttonEditSong = new System.Windows.Forms.Button();
-            this.buttonSearchInternet = new System.Windows.Forms.Button();
-            this.label8 = new System.Windows.Forms.Label();
+            this.comboBoxSearchBy = new System.Windows.Forms.ComboBox();
+            this.label7 = new System.Windows.Forms.Label();
+            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.label6 = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
             this.tabControlMain.SuspendLayout();
             this.tabPageCollection.SuspendLayout();
-            this.tabPageSearch.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewCollection)).BeginInit();
+            this.tabPageSearch.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewSearch)).BeginInit();
             this.SuspendLayout();
             // 
@@ -112,37 +112,31 @@
             this.tabPageCollection.TabIndex = 0;
             this.tabPageCollection.Text = "Collection";
             // 
-            // label2
+            // buttonAddNewSong
             // 
-            this.label2.AutoSize = true;
-            this.label2.BackColor = System.Drawing.Color.Transparent;
-            this.label2.Font = new System.Drawing.Font("Showcard Gothic", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(170)))), ((int)(((byte)(162)))), ((int)(((byte)(189)))));
-            this.label2.Location = new System.Drawing.Point(12, 43);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(290, 23);
-            this.label2.TabIndex = 1;
-            this.label2.Text = "YOUR PERSONAL MUSIC ARCHIVE";
+            this.buttonAddNewSong.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.buttonAddNewSong.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(73)))), ((int)(((byte)(64)))), ((int)(((byte)(94)))));
+            this.buttonAddNewSong.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.buttonAddNewSong.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.buttonAddNewSong.ForeColor = System.Drawing.Color.White;
+            this.buttonAddNewSong.Location = new System.Drawing.Point(16, 461);
+            this.buttonAddNewSong.Name = "buttonAddNewSong";
+            this.buttonAddNewSong.Size = new System.Drawing.Size(378, 59);
+            this.buttonAddNewSong.TabIndex = 3;
+            this.buttonAddNewSong.Text = "+ Add new song";
+            this.buttonAddNewSong.UseVisualStyleBackColor = false;
+            this.buttonAddNewSong.Click += new System.EventHandler(this.buttonAddNewSong_Click);
             // 
-            // tabPageSearch
+            // label3
             // 
-            this.tabPageSearch.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(21)))), ((int)(((byte)(38)))));
-            this.tabPageSearch.Controls.Add(this.label8);
-            this.tabPageSearch.Controls.Add(this.buttonSearchInternet);
-            this.tabPageSearch.Controls.Add(this.buttonEditSong);
-            this.tabPageSearch.Controls.Add(this.dataGridViewSearch);
-            this.tabPageSearch.Controls.Add(this.comboBoxSearchBy);
-            this.tabPageSearch.Controls.Add(this.label7);
-            this.tabPageSearch.Controls.Add(this.textBox1);
-            this.tabPageSearch.Controls.Add(this.label6);
-            this.tabPageSearch.Controls.Add(this.label5);
-            this.tabPageSearch.Controls.Add(this.label4);
-            this.tabPageSearch.Location = new System.Drawing.Point(4, 27);
-            this.tabPageSearch.Name = "tabPageSearch";
-            this.tabPageSearch.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPageSearch.Size = new System.Drawing.Size(923, 565);
-            this.tabPageSearch.TabIndex = 1;
-            this.tabPageSearch.Text = "Search";
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Showcard Gothic", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(194)))), ((int)(((byte)(187)))), ((int)(((byte)(212)))));
+            this.label3.Location = new System.Drawing.Point(10, 135);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(281, 35);
+            this.label3.TabIndex = 4;
+            this.label3.Text = "Your collection";
             // 
             // dataGridViewCollection
             // 
@@ -236,102 +230,75 @@
             this.Note.Name = "Note";
             this.Note.ReadOnly = true;
             // 
-            // buttonAddNewSong
+            // label2
             // 
-            this.buttonAddNewSong.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.buttonAddNewSong.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(73)))), ((int)(((byte)(64)))), ((int)(((byte)(94)))));
-            this.buttonAddNewSong.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonAddNewSong.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.buttonAddNewSong.ForeColor = System.Drawing.Color.White;
-            this.buttonAddNewSong.Location = new System.Drawing.Point(16, 461);
-            this.buttonAddNewSong.Name = "buttonAddNewSong";
-            this.buttonAddNewSong.Size = new System.Drawing.Size(378, 59);
-            this.buttonAddNewSong.TabIndex = 3;
-            this.buttonAddNewSong.Text = "+ Add new song";
-            this.buttonAddNewSong.UseVisualStyleBackColor = false;
-            this.buttonAddNewSong.Click += new System.EventHandler(this.buttonAddNewSong_Click);
+            this.label2.AutoSize = true;
+            this.label2.BackColor = System.Drawing.Color.Transparent;
+            this.label2.Font = new System.Drawing.Font("Showcard Gothic", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(170)))), ((int)(((byte)(162)))), ((int)(((byte)(189)))));
+            this.label2.Location = new System.Drawing.Point(12, 43);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(290, 23);
+            this.label2.TabIndex = 1;
+            this.label2.Text = "YOUR PERSONAL MUSIC ARCHIVE";
             // 
-            // label3
+            // tabPageSearch
             // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Showcard Gothic", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(194)))), ((int)(((byte)(187)))), ((int)(((byte)(212)))));
-            this.label3.Location = new System.Drawing.Point(10, 119);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(281, 35);
-            this.label3.TabIndex = 4;
-            this.label3.Text = "Your collection";
+            this.tabPageSearch.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(21)))), ((int)(((byte)(38)))));
+            this.tabPageSearch.Controls.Add(this.label8);
+            this.tabPageSearch.Controls.Add(this.buttonSearchInternet);
+            this.tabPageSearch.Controls.Add(this.buttonEditSong);
+            this.tabPageSearch.Controls.Add(this.dataGridViewSearch);
+            this.tabPageSearch.Controls.Add(this.comboBoxSearchBy);
+            this.tabPageSearch.Controls.Add(this.label7);
+            this.tabPageSearch.Controls.Add(this.textBox1);
+            this.tabPageSearch.Controls.Add(this.label6);
+            this.tabPageSearch.Controls.Add(this.label5);
+            this.tabPageSearch.Controls.Add(this.label4);
+            this.tabPageSearch.Location = new System.Drawing.Point(4, 27);
+            this.tabPageSearch.Name = "tabPageSearch";
+            this.tabPageSearch.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPageSearch.Size = new System.Drawing.Size(923, 565);
+            this.tabPageSearch.TabIndex = 1;
+            this.tabPageSearch.Text = "Search";
             // 
-            // label4
+            // label8
             // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Showcard Gothic", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(194)))), ((int)(((byte)(187)))), ((int)(((byte)(212)))));
-            this.label4.Location = new System.Drawing.Point(19, 12);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(228, 37);
-            this.label4.TabIndex = 0;
-            this.label4.Text = "Search Music";
+            this.label8.AutoSize = true;
+            this.label8.Font = new System.Drawing.Font("Showcard Gothic", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(194)))), ((int)(((byte)(187)))), ((int)(((byte)(212)))));
+            this.label8.Location = new System.Drawing.Point(11, 205);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(241, 35);
+            this.label8.TabIndex = 9;
+            this.label8.Text = "search results";
             // 
-            // label5
+            // buttonSearchInternet
             // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Showcard Gothic", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(170)))), ((int)(((byte)(162)))), ((int)(((byte)(189)))));
-            this.label5.Location = new System.Drawing.Point(22, 49);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(241, 21);
-            this.label5.TabIndex = 1;
-            this.label5.Text = "find your favourite song";
+            this.buttonSearchInternet.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(73)))), ((int)(((byte)(64)))), ((int)(((byte)(94)))));
+            this.buttonSearchInternet.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.buttonSearchInternet.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.buttonSearchInternet.ForeColor = System.Drawing.Color.White;
+            this.buttonSearchInternet.Location = new System.Drawing.Point(653, 504);
+            this.buttonSearchInternet.Name = "buttonSearchInternet";
+            this.buttonSearchInternet.Size = new System.Drawing.Size(237, 41);
+            this.buttonSearchInternet.TabIndex = 8;
+            this.buttonSearchInternet.Text = "Search in the Internet";
+            this.buttonSearchInternet.UseVisualStyleBackColor = false;
             // 
-            // label6
+            // buttonEditSong
             // 
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Showcard Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(194)))), ((int)(((byte)(187)))), ((int)(((byte)(212)))));
-            this.label6.Location = new System.Drawing.Point(21, 119);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(182, 26);
-            this.label6.TabIndex = 2;
-            this.label6.Text = "enter a request";
-            // 
-            // textBox1
-            // 
-            this.textBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(32)))), ((int)(((byte)(53)))));
-            this.textBox1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.textBox1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(237)))), ((int)(((byte)(247)))));
-            this.textBox1.Location = new System.Drawing.Point(26, 148);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(296, 26);
-            this.textBox1.TabIndex = 3;
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Showcard Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(194)))), ((int)(((byte)(187)))), ((int)(((byte)(212)))));
-            this.label7.Location = new System.Drawing.Point(504, 119);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(118, 26);
-            this.label7.TabIndex = 4;
-            this.label7.Text = "search by";
-            // 
-            // comboBoxSearchBy
-            // 
-            this.comboBoxSearchBy.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(42)))), ((int)(((byte)(66)))));
-            this.comboBoxSearchBy.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxSearchBy.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(237)))), ((int)(((byte)(247)))));
-            this.comboBoxSearchBy.FormattingEnabled = true;
-            this.comboBoxSearchBy.Items.AddRange(new object[] {
-            "Artist",
-            "Title",
-            "Album",
-            "Genre",
-            "All "});
-            this.comboBoxSearchBy.Location = new System.Drawing.Point(509, 149);
-            this.comboBoxSearchBy.Name = "comboBoxSearchBy";
-            this.comboBoxSearchBy.Size = new System.Drawing.Size(296, 26);
-            this.comboBoxSearchBy.TabIndex = 5;
+            this.buttonEditSong.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(73)))), ((int)(((byte)(64)))), ((int)(((byte)(94)))));
+            this.buttonEditSong.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.buttonEditSong.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.buttonEditSong.ForeColor = System.Drawing.Color.White;
+            this.buttonEditSong.Location = new System.Drawing.Point(17, 504);
+            this.buttonEditSong.Name = "buttonEditSong";
+            this.buttonEditSong.Size = new System.Drawing.Size(237, 41);
+            this.buttonEditSong.TabIndex = 7;
+            this.buttonEditSong.Text = "Edit song";
+            this.buttonEditSong.UseVisualStyleBackColor = false;
+            this.buttonEditSong.Click += new System.EventHandler(this.buttonEditSong_Click);
             // 
             // dataGridViewSearch
             // 
@@ -372,7 +339,7 @@
             dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dataGridViewSearch.DefaultCellStyle = dataGridViewCellStyle6;
             this.dataGridViewSearch.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(73)))), ((int)(((byte)(64)))), ((int)(((byte)(94)))));
-            this.dataGridViewSearch.Location = new System.Drawing.Point(26, 243);
+            this.dataGridViewSearch.Location = new System.Drawing.Point(15, 243);
             this.dataGridViewSearch.MultiSelect = false;
             this.dataGridViewSearch.Name = "dataGridViewSearch";
             this.dataGridViewSearch.ReadOnly = true;
@@ -425,42 +392,76 @@
             this.dataGridViewTextBoxColumn6.Name = "dataGridViewTextBoxColumn6";
             this.dataGridViewTextBoxColumn6.ReadOnly = true;
             // 
-            // buttonEditSong
+            // comboBoxSearchBy
             // 
-            this.buttonEditSong.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(73)))), ((int)(((byte)(64)))), ((int)(((byte)(94)))));
-            this.buttonEditSong.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonEditSong.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.buttonEditSong.ForeColor = System.Drawing.Color.White;
-            this.buttonEditSong.Location = new System.Drawing.Point(26, 504);
-            this.buttonEditSong.Name = "buttonEditSong";
-            this.buttonEditSong.Size = new System.Drawing.Size(237, 41);
-            this.buttonEditSong.TabIndex = 7;
-            this.buttonEditSong.Text = "Edit song";
-            this.buttonEditSong.UseVisualStyleBackColor = false;
+            this.comboBoxSearchBy.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(42)))), ((int)(((byte)(66)))));
+            this.comboBoxSearchBy.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBoxSearchBy.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(237)))), ((int)(((byte)(247)))));
+            this.comboBoxSearchBy.FormattingEnabled = true;
+            this.comboBoxSearchBy.Items.AddRange(new object[] {
+            "Artist",
+            "Title",
+            "Album",
+            "Genre",
+            "All "});
+            this.comboBoxSearchBy.Location = new System.Drawing.Point(509, 138);
+            this.comboBoxSearchBy.Name = "comboBoxSearchBy";
+            this.comboBoxSearchBy.Size = new System.Drawing.Size(296, 26);
+            this.comboBoxSearchBy.TabIndex = 5;
             // 
-            // buttonSearchInternet
+            // label7
             // 
-            this.buttonSearchInternet.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(73)))), ((int)(((byte)(64)))), ((int)(((byte)(94)))));
-            this.buttonSearchInternet.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonSearchInternet.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.buttonSearchInternet.ForeColor = System.Drawing.Color.White;
-            this.buttonSearchInternet.Location = new System.Drawing.Point(664, 504);
-            this.buttonSearchInternet.Name = "buttonSearchInternet";
-            this.buttonSearchInternet.Size = new System.Drawing.Size(237, 41);
-            this.buttonSearchInternet.TabIndex = 8;
-            this.buttonSearchInternet.Text = "Search in the Internet";
-            this.buttonSearchInternet.UseVisualStyleBackColor = false;
+            this.label7.AutoSize = true;
+            this.label7.Font = new System.Drawing.Font("Showcard Gothic", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(194)))), ((int)(((byte)(187)))), ((int)(((byte)(212)))));
+            this.label7.Location = new System.Drawing.Point(503, 100);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(164, 35);
+            this.label7.TabIndex = 4;
+            this.label7.Text = "search by";
             // 
-            // label8
+            // textBox1
             // 
-            this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Showcard Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(194)))), ((int)(((byte)(187)))), ((int)(((byte)(212)))));
-            this.label8.Location = new System.Drawing.Point(21, 214);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(174, 26);
-            this.label8.TabIndex = 9;
-            this.label8.Text = "search results";
+            this.textBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(32)))), ((int)(((byte)(53)))));
+            this.textBox1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.textBox1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(237)))), ((int)(((byte)(247)))));
+            this.textBox1.Location = new System.Drawing.Point(16, 138);
+            this.textBox1.Name = "textBox1";
+            this.textBox1.Size = new System.Drawing.Size(296, 26);
+            this.textBox1.TabIndex = 3;
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Showcard Gothic", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(194)))), ((int)(((byte)(187)))), ((int)(((byte)(212)))));
+            this.label6.Location = new System.Drawing.Point(10, 100);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(253, 35);
+            this.label6.TabIndex = 2;
+            this.label6.Text = "enter a request";
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Showcard Gothic", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(170)))), ((int)(((byte)(162)))), ((int)(((byte)(189)))));
+            this.label5.Location = new System.Drawing.Point(11, 40);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(241, 21);
+            this.label5.TabIndex = 1;
+            this.label5.Text = "find your favourite song";
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Showcard Gothic", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(194)))), ((int)(((byte)(187)))), ((int)(((byte)(212)))));
+            this.label4.Location = new System.Drawing.Point(8, 3);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(228, 37);
+            this.label4.TabIndex = 0;
+            this.label4.Text = "Search Music";
             // 
             // FormMain
             // 
@@ -477,12 +478,14 @@
             this.Name = "FormMain";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "MyMusicCollection";
+            this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.FormMain_FormClosed);
+            this.Load += new System.EventHandler(this.FormMain_Load);
             this.tabControlMain.ResumeLayout(false);
             this.tabPageCollection.ResumeLayout(false);
             this.tabPageCollection.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewCollection)).EndInit();
             this.tabPageSearch.ResumeLayout(false);
             this.tabPageSearch.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewCollection)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewSearch)).EndInit();
             this.ResumeLayout(false);
 
@@ -495,7 +498,7 @@
         private System.Windows.Forms.TabPage tabPageCollection;
         private System.Windows.Forms.TabPage tabPageSearch;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.DataGridView dataGridViewCollection;
+        public System.Windows.Forms.DataGridView dataGridViewCollection;
         private System.Windows.Forms.DataGridViewTextBoxColumn Id;
         private System.Windows.Forms.DataGridViewTextBoxColumn Artist;
         private System.Windows.Forms.DataGridViewTextBoxColumn Title;

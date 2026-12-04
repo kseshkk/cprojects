@@ -8,11 +8,9 @@ using WindowsFormsAppNeFinancePlanner.Model.Entity;
 
 namespace WindowsFormsAppNeFinancePlanner.Model.Repository
 {
-    // Управляет коллекцией доходов в памяти; после закрытия приложения записи не сохраняются.
     internal class RepositoryIncomes
     {
         private List<Income> _incomes;
-        // Последний выданный идентификатор; первый добавленный доход получит Id = 1.
         private int _currentId;
 
         public RepositoryIncomes()
@@ -23,9 +21,10 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
 
         public void AddIncome(Income income)
         {
-            // Репозиторий сам назначает Id, заменяя значение, переданное в объекте дохода.
+            // Увеличиваем счётчик, чтобы у каждой новой записи был свой ID.
             _currentId++;
             income.Id = _currentId;
+
             _incomes.Add(income);
         }
 
@@ -38,31 +37,36 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
         {
             List<Income> filteredIncomes = new List<Income>();
 
+            // Отбираем записи по дате, категории и сумме. Границы даты и суммы включаем.
             foreach (Income income in _incomes)
             {
                 if (income.OccurredAt < startDateTime || income.OccurredAt > finishDateTime)
                 {
                     continue;
                 }
+
+                // ID 0 соответствует пункту «Все»: при нём пропускаем проверку категории.
                 if (categoryId != 0 && income.Category.Id != categoryId)
                 {
                     continue;
                 }
+
                 if (income.Money < moneyFrom || income.Money > moneyTo)
                 {
                     continue;
                 }
+
                 filteredIncomes.Add(income);
             }
 
             return filteredIncomes;
         }
 
-
         public void SaveData(string fileName)
         {
             StreamWriter writer = new StreamWriter(fileName);
 
+            // Первые две строки файла — количество записей и последний выданный ID.
             writer.WriteLine(_incomes.Count);
             writer.WriteLine(_currentId);
 
@@ -75,9 +79,9 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
                 writer.WriteLine(income.Money);
             }
 
+
             writer.Close();
         }
-
 
         public void LoadData(string fileName, RepositoryIncomesCategories repositoryIncomesCategories)
         {
@@ -88,8 +92,6 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
 
             StreamReader reader = new StreamReader(fileName);
 
-            _incomes.Clear();
-
             int count_elems = int.Parse(reader.ReadLine());
             _currentId = int.Parse(reader.ReadLine());
 
@@ -98,18 +100,33 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
             for (int i = 0; i < count_elems; i++)
             {
                 int id = int.Parse(reader.ReadLine());
+                
                 DateTime occurredAt = DateTime.Parse(reader.ReadLine());
+                
                 int categoryId = int.Parse(reader.ReadLine());
+                // В файле хранится ID категории. По нему находим сам объект категории.
                 IncomeCategory category = repositoryIncomesCategories.GetById(categoryId);
+
                 string comment = reader.ReadLine();
+
                 int money = int.Parse(reader.ReadLine());
 
-                _incomes.Add(new Income { Id = id, OccurredAt = occurredAt, Category = category, Comment = comment, Money = money });
+                _incomes.Add(new Income
+                {
+                    Id = id,
+                    OccurredAt = occurredAt,
+                    Category = category,
+                    Comment = comment,
+                    Money = money
+                });
+
             }
 
             reader.Close();
         }
 
 
-        }
+
+
+    }
 }

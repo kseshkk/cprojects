@@ -6,8 +6,8 @@ using WindowsFormsAppNeFinancePlanner.Presenter;
 namespace WindowsFormsAppNeFinancePlanner
 {
     /// <summary>
-    /// Главная форма принимает события интерфейса и передаёт работу с данными презентеру.
-    /// Оформление формы лежит в FormMain.Designer.cs (свойства компонентов).
+    /// Только логика приложения.
+    /// Оформление формы лежит в FormMain.Designer.cs (свойства компонентов)
     /// </summary>
     public partial class FormMain : Form
     {
@@ -15,12 +15,12 @@ namespace WindowsFormsAppNeFinancePlanner
 
         public FormMain()
         {
-            // Создаём элементы управления, описанные в файле дизайнера.
             InitializeComponent();
         }
 
         private void FormMain_Load(object sender, EventArgs e)
         {
+            // При открытии формы связываем её с презентером и заполняем таблицу по начальным фильтрам.
             _presenter = new FormMainPresenter(this, Db.GetInstance());
 
             _presenter.SetDefaultIncomeFilters();
@@ -28,24 +28,18 @@ namespace WindowsFormsAppNeFinancePlanner
             _presenter.RefreshIncomesDataGridByFilters();
         }
 
-        // Открываем окно добавления и обновляем таблицу, если окно вернуло OK.
         private void buttonIncomesAddNewIncome_Click(object sender, EventArgs e)
         {
+            // Обновляем таблицу по текущим фильтрам, когда диалог возвращает OK.
             if (_presenter.ShowDialogFormAddIncome() == DialogResult.OK)
             {
                 _presenter.RefreshIncomesDataGridByFilters();
             }
         }
 
-        // При закрытии главной формы сохраняем данные через презентер.
         private void FormMain_FormClosed(object sender, FormClosedEventArgs e)
         {
             _presenter.SaveDataBeforeClose();
-        }
-
-        private void dataGridViewIncomes_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
         }
 
         private void buttonIncomesShowResult_Click(object sender, EventArgs e)
@@ -53,6 +47,7 @@ namespace WindowsFormsAppNeFinancePlanner
             _presenter.RefreshIncomesDataGridByFilters();
         }
 
+        // Кнопка сброса возвращает начальные значения и сразу обновляет таблицу.
         private void buttonIncomesResetFilters_Click(object sender, EventArgs e)
         {
             _presenter.SetDefaultIncomeFilters();
