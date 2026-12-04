@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -78,11 +79,46 @@ namespace WindowsFormsAppMyMusicCollection.Presenter
 
         public DialogResult ShowDialogFormEditSong()
         {
-            FormEditSong formEditSong = new FormEditSong();
+            if (_formMain.dataGridViewSearch.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Выберите песню в таблице");
+                return DialogResult.Cancel;
+            }
+
+            // В первом столбце таблицы лежит Id песни
+            int songId = Convert.ToInt32(
+                _formMain.dataGridViewSearch.SelectedRows[0].Cells[0].Value
+            );
+
+            FormEditSong formEditSong = new FormEditSong(songId);
 
             return formEditSong.ShowDialog();
+        
         }
 
+
+        // Открывает браузер по умолчанию с поиском Google: "исполнитель название"
+        public void SearchInternet()
+        {
+            if (_formMain.dataGridViewSearch.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Выберите песню в таблице");
+                return;
+            }
+
+            int songId = Convert.ToInt32(
+                _formMain.dataGridViewSearch.SelectedRows[0].Cells[0].Value
+            );
+
+            Song song = _db.GetRepositorySongs().GetById(songId);
+
+            string request = song.Artist + " " + song.Title;
+
+            // EscapeDataString заменяет пробелы и спецсимволы, чтобы адрес был корректным
+            string url = "https://www.google.com/search?q=" + Uri.EscapeDataString(request);
+
+            Process.Start(url);
+        }
 
         public void SaveDataBeforeClose()
         {

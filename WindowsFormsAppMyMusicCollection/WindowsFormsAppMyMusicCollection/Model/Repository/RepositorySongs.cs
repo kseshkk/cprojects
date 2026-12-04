@@ -36,8 +36,20 @@ namespace WindowsFormsAppMyMusicCollection.Model.Repository
         // Альбом, жанр и заметка не учитываются.
         public bool IsDuplicate(string artist, string title)
         {
+            return IsDuplicate(artist, title, 0);
+        }
+
+        // То же самое, но песня с Id = ignoreId не проверяется.
+        // Нужно при редактировании: песня не должна считаться дубликатом самой себя.
+        public bool IsDuplicate(string artist, string title, int ignoreId)
+        {
             foreach (Song song in _songs)
             {
+                if (song.Id == ignoreId)
+                {
+                    continue;
+                }
+
                 if (song.Artist.ToLower() == artist.ToLower() &&
                     song.Title.ToLower() == title.ToLower())
                 {
@@ -46,6 +58,25 @@ namespace WindowsFormsAppMyMusicCollection.Model.Repository
             }
 
             return false;
+        }
+
+        // Возвращает песню с таким Id или null, если её нет
+        public Song GetById(int id)
+        {
+            foreach (Song song in _songs)
+            {
+                if (song.Id == id)
+                {
+                    return song;
+                }
+            }
+
+            return null;
+        }
+
+        public void DeleteSong(Song song)
+        {
+            _songs.Remove(song);
         }
 
         // Уникальные исполнители - для выпадающего списка

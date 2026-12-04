@@ -61,9 +61,16 @@ namespace WindowsFormsAppMyMusicCollection
 
         private void buttonEditSong_Click(object sender, EventArgs e)
         {
-            _presenter.ShowDialogFormEditSong();
+            if (_presenter.ShowDialogFormEditSong() == DialogResult.OK)
+            {
+                _presenter.RefreshSongsDataGrid();
+                _presenter.SearchSongs();
+            }
         }
 
-
+        private void buttonSearchInternet_Click(object sender, EventArgs e)
+        {
+            _presenter.SearchInternet();
+        }
     }
 }

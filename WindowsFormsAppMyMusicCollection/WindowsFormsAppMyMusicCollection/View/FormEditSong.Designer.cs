@@ -178,6 +178,7 @@
             this.buttonSaveEditedSong.TabIndex = 22;
             this.buttonSaveEditedSong.Text = "Save";
             this.buttonSaveEditedSong.UseVisualStyleBackColor = false;
+            this.buttonSaveEditedSong.Click += new System.EventHandler(this.buttonSaveEditedSong_Click);
             // 
             // buttonDeleteSong
             // 
@@ -192,6 +193,7 @@
             this.buttonDeleteSong.TabIndex = 23;
             this.buttonDeleteSong.Text = "Delete";
             this.buttonDeleteSong.UseVisualStyleBackColor = false;
+            this.buttonDeleteSong.Click += new System.EventHandler(this.buttonDeleteSong_Click);
             // 
             // buttonExitEditedSong
             // 
@@ -236,6 +238,7 @@
             this.Name = "FormEditSong";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Edit Song";
+            this.Load += new System.EventHandler(this.FormEditSong_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 

@@ -298,6 +298,7 @@
             this.buttonSearchInternet.TabIndex = 8;
             this.buttonSearchInternet.Text = "Search in the Internet";
             this.buttonSearchInternet.UseVisualStyleBackColor = false;
+            this.buttonSearchInternet.Click += new System.EventHandler(this.buttonSearchInternet_Click);
             // 
             // buttonEditSong
             // 
