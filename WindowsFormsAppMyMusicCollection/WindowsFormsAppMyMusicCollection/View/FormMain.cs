@@ -29,6 +29,20 @@ namespace WindowsFormsAppMyMusicCollection
             );
 
             _presenter.RefreshSongsDataGrid();
+
+            // По умолчанию ищем по всем полям (последний пункт списка).
+            // Выбор пункта вызывает SearchSongs() и показывает все песни.
+            comboBoxSearchBy.SelectedIndex = 4;
+        }
+
+        private void textBoxEnterRequest_TextChanged(object sender, EventArgs e)
+        {
+            _presenter.SearchSongs();
+        }
+
+        private void comboBoxSearchBy_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            _presenter.SearchSongs();
         }
 
         private void buttonAddNewSong_Click(object sender, EventArgs e)
@@ -36,6 +50,7 @@ namespace WindowsFormsAppMyMusicCollection
             if (_presenter.ShowDialogFormAddSong() == DialogResult.OK)
             {
                 _presenter.RefreshSongsDataGrid();
+                _presenter.SearchSongs();
             }
         }
 
@@ -48,5 +63,7 @@ namespace WindowsFormsAppMyMusicCollection
         {
             _presenter.ShowDialogFormEditSong();
         }
+
+
     }
 }

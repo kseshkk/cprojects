@@ -96,6 +96,52 @@ namespace WindowsFormsAppMyMusicCollection.Model.Repository
             return genres;
         }
 
+        // Поиск по подстроке (регистр не важен). Личная заметка в поиске не участвует.
+        // searchBy: 0 - исполнитель, 1 - название, 2 - альбом, 3 - жанр, иначе - по всем полям.
+        // Пустой запрос подходит всем песням.
+        public List<Song> SearchSongs(string text, int searchBy)
+        {
+            List<Song> result = new List<Song>();
+
+            text = text.Trim().ToLower();
+
+            foreach (Song song in _songs)
+            {
+                bool found;
+
+                if (searchBy == 0)
+                {
+                    found = song.Artist.ToLower().Contains(text);
+                }
+                else if (searchBy == 1)
+                {
+                    found = song.Title.ToLower().Contains(text);
+                }
+                else if (searchBy == 2)
+                {
+                    found = song.Album.ToLower().Contains(text);
+                }
+                else if (searchBy == 3)
+                {
+                    found = song.Genre.ToLower().Contains(text);
+                }
+                else
+                {
+                    found = song.Artist.ToLower().Contains(text) ||
+                            song.Title.ToLower().Contains(text) ||
+                            song.Album.ToLower().Contains(text) ||
+                            song.Genre.ToLower().Contains(text);
+                }
+
+                if (found)
+                {
+                    result.Add(song);
+                }
+            }
+
+            return result;
+        }
+
         // Формат файла:
         //   количество песен
         //   последний выданный Id

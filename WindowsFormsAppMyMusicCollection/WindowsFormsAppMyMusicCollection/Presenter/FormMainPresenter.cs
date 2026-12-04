@@ -39,6 +39,34 @@ namespace WindowsFormsAppMyMusicCollection.Presenter
             }
         }
 
+        // Фильтрует песни по тексту запроса и выбранному параметру поиска
+        // и выводит результаты в таблицу на вкладке "Поиск".
+        // Вызывается при каждом изменении текста или параметра - результаты в реальном времени.
+        public void SearchSongs()
+        {
+            string text = _formMain.textBoxEnterRequest.Text;
+            int searchBy = _formMain.comboBoxSearchBy.SelectedIndex;
+
+            List<Song> songs = _db.GetRepositorySongs().SearchSongs(text, searchBy);
+
+            _formMain.dataGridViewSearch.Rows.Clear();
+
+            foreach (Song song in songs)
+            {
+                _formMain.dataGridViewSearch.Rows.Add(
+                    song.Id,
+                    song.Artist,
+                    song.Title,
+                    song.Album,
+                    song.Genre,
+                    song.Note
+                );
+            }
+
+            // Если ничего не нашлось - показываем сообщение рядом с заголовком
+            _formMain.labelSearchNoResults.Visible = (songs.Count == 0);
+        }
+
         // Открывает форму добавления как модальное окно
         public DialogResult ShowDialogFormAddSong()
         {

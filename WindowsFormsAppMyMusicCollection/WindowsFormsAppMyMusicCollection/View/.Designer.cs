@@ -49,6 +49,7 @@
             this.Note = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.label2 = new System.Windows.Forms.Label();
             this.tabPageSearch = new System.Windows.Forms.TabPage();
+            this.labelSearchNoResults = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.buttonSearchInternet = new System.Windows.Forms.Button();
             this.buttonEditSong = new System.Windows.Forms.Button();
@@ -61,7 +62,7 @@
             this.dataGridViewTextBoxColumn6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.comboBoxSearchBy = new System.Windows.Forms.ComboBox();
             this.label7 = new System.Windows.Forms.Label();
-            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.textBoxEnterRequest = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
@@ -245,13 +246,14 @@
             // tabPageSearch
             // 
             this.tabPageSearch.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(21)))), ((int)(((byte)(38)))));
+            this.tabPageSearch.Controls.Add(this.labelSearchNoResults);
             this.tabPageSearch.Controls.Add(this.label8);
             this.tabPageSearch.Controls.Add(this.buttonSearchInternet);
             this.tabPageSearch.Controls.Add(this.buttonEditSong);
             this.tabPageSearch.Controls.Add(this.dataGridViewSearch);
             this.tabPageSearch.Controls.Add(this.comboBoxSearchBy);
             this.tabPageSearch.Controls.Add(this.label7);
-            this.tabPageSearch.Controls.Add(this.textBox1);
+            this.tabPageSearch.Controls.Add(this.textBoxEnterRequest);
             this.tabPageSearch.Controls.Add(this.label6);
             this.tabPageSearch.Controls.Add(this.label5);
             this.tabPageSearch.Controls.Add(this.label4);
@@ -261,6 +263,17 @@
             this.tabPageSearch.Size = new System.Drawing.Size(923, 565);
             this.tabPageSearch.TabIndex = 1;
             this.tabPageSearch.Text = "Search";
+            // 
+            // labelSearchNoResults
+            // 
+            this.labelSearchNoResults.AutoSize = true;
+            this.labelSearchNoResults.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(87)))), ((int)(((byte)(112)))));
+            this.labelSearchNoResults.Location = new System.Drawing.Point(258, 222);
+            this.labelSearchNoResults.Name = "labelSearchNoResults";
+            this.labelSearchNoResults.Size = new System.Drawing.Size(95, 18);
+            this.labelSearchNoResults.TabIndex = 10;
+            this.labelSearchNoResults.Text = "no results";
+            this.labelSearchNoResults.Visible = false;
             // 
             // label8
             // 
@@ -408,6 +421,7 @@
             this.comboBoxSearchBy.Name = "comboBoxSearchBy";
             this.comboBoxSearchBy.Size = new System.Drawing.Size(296, 26);
             this.comboBoxSearchBy.TabIndex = 5;
+            this.comboBoxSearchBy.SelectedIndexChanged += new System.EventHandler(this.comboBoxSearchBy_SelectedIndexChanged);
             // 
             // label7
             // 
@@ -420,15 +434,16 @@
             this.label7.TabIndex = 4;
             this.label7.Text = "search by";
             // 
-            // textBox1
+            // textBoxEnterRequest
             // 
-            this.textBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(32)))), ((int)(((byte)(53)))));
-            this.textBox1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.textBox1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(237)))), ((int)(((byte)(247)))));
-            this.textBox1.Location = new System.Drawing.Point(16, 138);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(296, 26);
-            this.textBox1.TabIndex = 3;
+            this.textBoxEnterRequest.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(32)))), ((int)(((byte)(53)))));
+            this.textBoxEnterRequest.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.textBoxEnterRequest.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(237)))), ((int)(((byte)(247)))));
+            this.textBoxEnterRequest.Location = new System.Drawing.Point(16, 138);
+            this.textBoxEnterRequest.Name = "textBoxEnterRequest";
+            this.textBoxEnterRequest.Size = new System.Drawing.Size(296, 26);
+            this.textBoxEnterRequest.TabIndex = 3;
+            this.textBoxEnterRequest.TextChanged += new System.EventHandler(this.textBoxEnterRequest_TextChanged);
             // 
             // label6
             // 
@@ -510,12 +525,12 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.ComboBox comboBoxSearchBy;
+        public System.Windows.Forms.TextBox textBoxEnterRequest;
+        public System.Windows.Forms.ComboBox comboBoxSearchBy;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Button buttonSearchInternet;
         private System.Windows.Forms.Button buttonEditSong;
-        private System.Windows.Forms.DataGridView dataGridViewSearch;
+        public System.Windows.Forms.DataGridView dataGridViewSearch;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
@@ -523,6 +538,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn5;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn6;
         private System.Windows.Forms.Label label8;
+        public System.Windows.Forms.Label labelSearchNoResults;
     }
 }
 
