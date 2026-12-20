@@ -5,10 +5,7 @@ using WindowsFormsAppNeFinancePlanner.Presenter;
 
 namespace WindowsFormsAppNeFinancePlanner
 {
-    /// <summary>
-    /// Только логика приложения.
-    /// Оформление формы лежит в FormMain.Designer.cs (свойства компонентов)
-    /// </summary>
+  
     public partial class FormMain : Form
     {
         private FormMainPresenter _presenter;
@@ -34,6 +31,8 @@ namespace WindowsFormsAppNeFinancePlanner
             _presenter.SetDefaultBalanceDates();
 
             _presenter.RefreshBalanceTextBoxesFromDateToDate();
+            _presenter.RefreshChartBalanceIncomes();
+            _presenter.RefreshChartBalanceOutcomes();
         }
 
         private void buttonIncomesAddNewIncome_Click(object sender, EventArgs e)
@@ -106,6 +105,7 @@ namespace WindowsFormsAppNeFinancePlanner
         {
             _presenter.RefreshBalanceTextBoxesFromDateToDate();
             _presenter.RefreshChartBalanceIncomes();
+            _presenter.RefreshChartBalanceOutcomes();
         }
 
         private void buttonBalanceResetDates_Click(object sender, EventArgs e)
@@ -113,7 +113,8 @@ namespace WindowsFormsAppNeFinancePlanner
             _presenter.SetDefaultBalanceDates();
 
             _presenter.RefreshBalanceTextBoxesFromDateToDate();
-            _presenter.RefreshChartBalanceIncomes();    
+            _presenter.RefreshChartBalanceIncomes();
+            _presenter.RefreshChartBalanceOutcomes();
         }
 
         private void chartBalanceIncomes_Click(object sender, EventArgs e)

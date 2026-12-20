@@ -42,7 +42,7 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
         public void SetDefaultIncomeFilters()
         {
             // По умолчанию показываем доходы за текущий календарный месяц.
-            DateTime startDateTime = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1, 0,0,0);
+            DateTime startDateTime = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1, 0, 0, 0);
             DateTime finishDateTime = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.DaysInMonth(DateTime.Now.Year, DateTime.Now.Month), 23, 59, 59);
 
             _formMain.dateTimePickerIncomesStartDate.Value = startDateTime;
@@ -58,7 +58,7 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
 
         public void RefreshIncomesDataGridByFilters()
         {
-            
+
             DateTime startDateTime = _formMain.dateTimePickerIncomesStartDate.Value;
             DateTime finishDateTime = _formMain.dateTimePickerIncomesFinishDate.Value;
 
@@ -100,14 +100,14 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
 
             foreach (Income income in filteredIncomes)
             {
-                _formMain.dataGridViewIncomes.Rows.Add(income.Id,income.OccurredAt, income.Category.Name, income.Comment, income.Money);
+                _formMain.dataGridViewIncomes.Rows.Add(income.Id, income.OccurredAt, income.Category.Name, income.Comment, income.Money);
             }
         }
 
         public DialogResult ShowDialogFormAddIncome()
-        { 
+        {
             FormAddIncome formAddIncome = new FormAddIncome();
-            
+
             return formAddIncome.ShowDialog();
         }
         #endregion
@@ -132,7 +132,7 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
         // Устанавливаем текущий календарный месяц, все категории и диапазон сумм от 0 до 1 000 000.
         public void SetDefaultOutcomeFilters()
         {
-            DateTime startDateTime = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1, 0,0,0);
+            DateTime startDateTime = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1, 0, 0, 0);
             DateTime finishDateTime = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.DaysInMonth(DateTime.Now.Year, DateTime.Now.Month), 23, 59, 59);
 
             _formMain.dateTimePickerOutcomesStartDate.Value = startDateTime;
@@ -190,7 +190,7 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
 
             foreach (Outcome outcome in filteredOutcomes)
             {
-                _formMain.dataGridViewOutcomes.Rows.Add(outcome.Id,outcome.OccurredAt, outcome.Category.Name, outcome.Comment, outcome.Money);
+                _formMain.dataGridViewOutcomes.Rows.Add(outcome.Id, outcome.OccurredAt, outcome.Category.Name, outcome.Comment, outcome.Money);
             }
         }
 
@@ -227,7 +227,7 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
         }
 
 
-        
+
 
         public void SaveDataBeforeClose()
         {
@@ -245,11 +245,12 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
 
             // Берём ID из строки, поскольку её позиция зависит от фильтров и сортировки.
             int id = Convert.ToInt32(_formMain.dataGridViewIncomes.CurrentCell.OwningRow.Cells["ColumnId"].Value);
-            if (_db.GetRepositoryIncomes().DeleteIncomeById(id)==true)
+            if (_db.GetRepositoryIncomes().DeleteIncomeById(id) == true)
             {
                 MessageBox.Show("Успешно удалено!");
                 this.RefreshIncomesDataGridByFilters();
-            } else
+            }
+            else
             {
                 MessageBox.Show("Этого дохода уже нет! Обновите таблицу!");
             }
@@ -266,11 +267,12 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
 
             // ID берём из текущей строки, даже когда выбрана ячейка другого столбца.
             int id = Convert.ToInt32(_formMain.dataGridViewOutcomes.CurrentCell.OwningRow.Cells["ColumnOutcomeId"].Value);
-            if (_db.GetRepositoryOutcomes().DeleteOutcomeById(id)==true)
+            if (_db.GetRepositoryOutcomes().DeleteOutcomeById(id) == true)
             {
                 MessageBox.Show("Успешно удалено!");
                 this.RefreshOutcomesDataGridByFilters();
-            } else
+            }
+            else
             {
                 MessageBox.Show("Этого расхода уже нет! Обновите таблицу!");
             }
@@ -342,8 +344,10 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
                 int pointIndex = series.Points.AddXY(incomeByCategory.CategoryName, incomeByCategory.TotalMoney);
                 series.Points[pointIndex].Color = categoryColors[pointIndex];
 
-                _formMain.chartBalanceIncomes.Series.Add(series);
             }
+
+            // Серию добавляем один раз, после заполнения точек (иначе повторный Add с тем же именем бросает исключение).
+            _formMain.chartBalanceIncomes.Series.Add(series);
 
 
             Legend legend = new Legend("MainLegend")
@@ -368,7 +372,7 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
                 return;
             }
 
-            List<OutcomeByCategory> outcomesByCategory  = _db.GetRepositoryOutcomes().GetOutcomesByCategoryFromDateToDate(startDateTime, finishDateTime);
+            List<OutcomeByCategory> outcomesByCategory = _db.GetRepositoryOutcomes().GetOutcomesByCategoryFromDateToDate(startDateTime, finishDateTime);
 
             _formMain.chartBalanceOutcomes.Series.Clear();
             _formMain.chartBalanceOutcomes.ChartAreas.Clear();
@@ -399,8 +403,10 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
                 int pointIndex = series.Points.AddXY(outcomeByCategory.CategoryName, outcomeByCategory.TotalMoney);
                 series.Points[pointIndex].Color = categoryColors[pointIndex];
 
-                _formMain.chartBalanceOutcomes.Series.Add(series);
             }
+
+            // Серию добавляем один раз, после заполнения точек (иначе повторный Add с тем же именем бросает исключение).
+            _formMain.chartBalanceOutcomes.Series.Add(series);
 
 
             Legend legend = new Legend("MainLegend")
