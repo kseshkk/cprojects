@@ -210,9 +210,10 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
         }
 
 
-        public List<IncomeByCategory> GetOutcomesByCategoryFromDateToDate(DateTime startDateTime, DateTime finishDateTime)
+        public List<OutcomeByCategory> GetOutcomesByCategoryFromDateToDate(DateTime startDateTime, DateTime finishDateTime)
         {
-            List<IncomeByCategory> incomesByCategory = new List<IncomeByCategory>();
+            List<OutcomeByCategory> outcomesByCategory = new List<OutcomeByCategory>();
+
             List<string> distinctCategories = GetDistinctCategoriesFromDateToDate(startDateTime, finishDateTime);
 
             List<Outcome> filteredOutcomes = GetOutcomesFromDateToDate(startDateTime, finishDateTime);
@@ -228,13 +229,15 @@ namespace WindowsFormsAppNeFinancePlanner.Model.Repository
                         totalMoney += outcome.Money;
                     }
                 }
-                incomesByCategory.Add(new IncomeByCategory
+
+                outcomesByCategory.Add(new OutcomeByCategory
                 {
                     CategoryName = categoryName,
                     TotalMoney = totalMoney
                 });
             }
-            return incomesByCategory;
+
+            return outcomesByCategory;
         }
 
 

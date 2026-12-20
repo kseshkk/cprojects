@@ -918,13 +918,13 @@
             this.chartBalanceOutcomes.ChartAreas.Add(chartArea1);
             legend1.Name = "Legend1";
             this.chartBalanceOutcomes.Legends.Add(legend1);
-            this.chartBalanceOutcomes.Location = new System.Drawing.Point(385, 234);
+            this.chartBalanceOutcomes.Location = new System.Drawing.Point(454, 222);
             this.chartBalanceOutcomes.Name = "chartBalanceOutcomes";
             series1.ChartArea = "ChartArea1";
             series1.Legend = "Legend1";
             series1.Name = "Series1";
             this.chartBalanceOutcomes.Series.Add(series1);
-            this.chartBalanceOutcomes.Size = new System.Drawing.Size(251, 213);
+            this.chartBalanceOutcomes.Size = new System.Drawing.Size(358, 225);
             this.chartBalanceOutcomes.TabIndex = 12;
             this.chartBalanceOutcomes.Text = "chart2";
             // 
@@ -934,15 +934,16 @@
             this.chartBalanceIncomes.ChartAreas.Add(chartArea2);
             legend2.Name = "Legend1";
             this.chartBalanceIncomes.Legends.Add(legend2);
-            this.chartBalanceIncomes.Location = new System.Drawing.Point(45, 234);
+            this.chartBalanceIncomes.Location = new System.Drawing.Point(45, 222);
             this.chartBalanceIncomes.Name = "chartBalanceIncomes";
             series2.ChartArea = "ChartArea1";
             series2.Legend = "Legend1";
             series2.Name = "Series1";
             this.chartBalanceIncomes.Series.Add(series2);
-            this.chartBalanceIncomes.Size = new System.Drawing.Size(254, 213);
+            this.chartBalanceIncomes.Size = new System.Drawing.Size(382, 225);
             this.chartBalanceIncomes.TabIndex = 11;
             this.chartBalanceIncomes.Text = "chart1";
+            this.chartBalanceIncomes.Click += new System.EventHandler(this.chartBalanceIncomes_Click);
             // 
             // label19
             // 

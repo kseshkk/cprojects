@@ -115,5 +115,10 @@ namespace WindowsFormsAppNeFinancePlanner
             _presenter.RefreshBalanceTextBoxesFromDateToDate();
             _presenter.RefreshChartBalanceIncomes();    
         }
+
+        private void chartBalanceIncomes_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

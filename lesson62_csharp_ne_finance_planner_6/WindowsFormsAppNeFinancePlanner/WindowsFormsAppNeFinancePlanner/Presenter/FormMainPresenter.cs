@@ -356,6 +356,63 @@ namespace WindowsFormsAppNeFinancePlanner.Presenter
 
         }
 
+
+        public void RefreshChartBalanceOutcomes()
+        {
+            DateTime startDateTime = _formMain.dateTimePickerBalanceStartDate.Value;
+            DateTime finishDateTime = _formMain.dateTimePickerBalanceFinishDate.Value;
+
+            if (finishDateTime < startDateTime)
+            {
+                MessageBox.Show("Введите корректный диапазон дат. Дата 'до' не может быть раньш даты 'от'");
+                return;
+            }
+
+            List<OutcomeByCategory> outcomesByCategory  = _db.GetRepositoryOutcomes().GetOutcomesByCategoryFromDateToDate(startDateTime, finishDateTime);
+
+            _formMain.chartBalanceOutcomes.Series.Clear();
+            _formMain.chartBalanceOutcomes.ChartAreas.Clear();
+
+            _formMain.chartBalanceOutcomes.Legends.Clear();
+
+            ChartArea chartArea = new ChartArea("MainArea");
+            _formMain.chartBalanceOutcomes.ChartAreas.Add(chartArea);
+
+            Series series = new Series("Categories")
+            {
+                ChartType = SeriesChartType.Doughnut,
+                ChartArea = "MainArea",
+                Legend = "MainLegend"
+            };
+
+            series["DoughnutRadius"] = "40";
+            series.Label = "#PERCENT{P0}";
+            series.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
+            series.LabelForeColor = Color.White;
+            series.LegendText = "#VALX\n#VALY руб.";
+
+
+            Color[] categoryColors = GenerateColors(outcomesByCategory.Count);
+
+            foreach (OutcomeByCategory outcomeByCategory in outcomesByCategory)
+            {
+                int pointIndex = series.Points.AddXY(outcomeByCategory.CategoryName, outcomeByCategory.TotalMoney);
+                series.Points[pointIndex].Color = categoryColors[pointIndex];
+
+                _formMain.chartBalanceOutcomes.Series.Add(series);
+            }
+
+
+            Legend legend = new Legend("MainLegend")
+            {
+                Docking = Docking.Right,
+                Alignment = StringAlignment.Center,
+                Font = new Font("Segoe UI", 10f)
+            };
+            _formMain.chartBalanceOutcomes.Legends.Add(legend);
+
+        }
+
         private Color[] GenerateColors(int count)
         {
             Color[] colors = new Color[count];
